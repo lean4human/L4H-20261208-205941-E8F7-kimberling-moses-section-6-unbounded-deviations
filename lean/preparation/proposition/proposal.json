@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $u,v,k$ be integers satisfying $1\\le u\\le v$ and $k\\ge1$, with at least one of $u>1$ and $v>1$.",
+      "id": "ordered-parameter-range",
+      "lean_fragment": "1 ≤ u → u ≤ v → 1 ≤ k → (1 < u ∨ 1 < v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be strictly increasing sequences whose ranges partition the positive integers.",
+      "id": "complementary-sequences",
+      "lean_fragment": "aIncreasing : StrictMono a\n  bIncreasing : StrictMono b\n  aPositive : ∀ n, 0 < a n\n  bPositive : ∀ n, 0 < b n\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $b_0=1$ and\n$$\na_n=u b_n+v b_{n+k}\\qquad(n\\ge0).\n$$",
+      "id": "zero-offset-equation",
+      "lean_fragment": "firstB : b 0 = 1\n  equation : ∀ n, (a n : ℤ) = u * (b n : ℤ) + v * (b (n + k) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $d_n=a_n-(u+v+1)n$.",
+      "id": "signed-deviation",
+      "lean_fragment": "(a n : ℤ) - (u + v + 1) * (n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $L\\in\\mathbb{Z}$, there is an $n\\in\\mathbb{N}_0$ with $d_n<L$.",
+      "id": "unbounded-below",
+      "lean_fragment": "∀ M : ℤ, ∃ n : ℕ, kimberlingMosesDeviation u v a n < M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $U\\in\\mathbb{Z}$, there is an $n\\in\\mathbb{N}_0$ with $U<d_n$.",
+      "id": "unbounded-above",
+      "lean_fragment": "∀ M : ℤ, ∃ n : ℕ, M < kimberlingMosesDeviation u v a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kimberling and Moses conjecture that both of the following hold for every such choice of parameters and solution.",
+      "id": "grouped-conclusion",
+      "lean_fragment": "kimberlingMosesDeviationUnboundedBelow u v a ∧\n      kimberlingMosesDeviationUnboundedAbove u v a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b80bcf52f703f298983ceef64d4edb87947b1e7c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement captures the two directions of the authors’ offset-zero conjecture on the explicitly ordered coefficient domain.",
+      "credit": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them.",
+      "motivation": "The recurrence gives the linear slope u+v+1 for a. Table 5 tracks how far deviations from that line can reach on either side.",
+      "statement": "Let $u,v,k$ be integers satisfying $1\\le u\\le v$ and $k\\ge1$, with at least one of $u>1$ and $v>1$. Let $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ be strictly increasing sequences whose ranges partition the positive integers. Suppose $b_0=1$ and\n$$\na_n=u b_n+v b_{n+k}\\qquad(n\\ge0).\n$$\nSet $d_n=a_n-(u+v+1)n$. Kimberling and Moses conjecture that both of the following hold for every such choice of parameters and solution.\n\n1. For every $L\\in\\mathbb{Z}$, there is an $n\\in\\mathbb{N}_0$ with $d_n<L$.\n2. For every $U\\in\\mathbb{Z}$, there is an $n\\in\\mathbb{N}_0$ with $U<d_n$.",
+      "title": "Kimberling–Moses conjecture on unbounded deviations in a complementary equation with advanced subscripts"
+    },
+    "zh": {
+      "contribution": "Lean 题面用整数偏差表达两个无界方向，采用式 (17) 的有序系数范围和表 5 的零偏移。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 在 2021 年发表的论文第 6 节印刷页 16 表 5 后提出这一推测，并在印刷页 17 猜想 20 后重述。",
+      "motivation": "给定互补递推，表 5 计算了序列 a 相对斜率 u+v+1 的直线的最小和最大偏差。",
+      "statement": "设 $u,v,k$ 为整数，满足 $1\\le u\\le v$、$k\\ge1$，且 $u>1$ 与 $v>1$ 至少有一个成立。设 $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ 是严格递增的数列，两者的值域恰好把正整数分成两个互不相交的集合。假设 $b_0=1$ 且\n$$\na_n=u b_n+v b_{n+k}\\qquad(n\\ge0).\n$$\n令 $d_n=a_n-(u+v+1)n$。Kimberling 与 Moses 推测，对上述范围内的每组参数及相应的解，下列两项均成立。\n\n1. 对每个 $L\\in\\mathbb{Z}$，存在 $n\\in\\mathbb{N}_0$ 使 $d_n<L$。\n2. 对每个 $U\\in\\mathbb{Z}$，存在 $n\\in\\mathbb{N}_0$ 使 $U<d_n$。",
+      "title": "Kimberling–Moses 关于超前下标互补方程偏差无界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205941-E8F7-kimberling-moses-section-6-unbounded-deviations",
+  "review_scope": {
+    "boundary_cases": "The target includes k=1, u=1<v and 1<u=v. The pair (1,1) is excluded. The running extrema in Table 5 include n=0. Removing that single index preserves both unboundedness properties. The lower and upper witnesses can occur at different indices.",
+    "correspondence": {
+      "conclusion": "For each admissible parameter triple and each solution, every integer lower threshold strictly exceeds some signed deviation and every integer upper threshold is strictly exceeded by some signed deviation.",
+      "correspondence": "The frozen English manuscript, registered Chinese translation and Lean target agree on the domains, both sequences, recurrence, sign of the deviation and both strict inequalities.",
+      "definitions": "Section 1 defines the complementary increasing sequences on the positive integers. Equation (17) and the Table 5 caption fix the zero-based recurrence and b₀ = 1 at c = 0. The deviation is aₙ − (u+v+1)n, computed in ℤ.",
+      "hypotheses": "The explicit domain is 1 ≤ u ≤ v and k ≥ 1 on p. 15. The p. 16 qualification requires u > 1 or v > 1. Table 5 and Program 7.5 fix the offset to zero.",
+      "reviewer": "site-review-emwbNqfX9JXXonfteSzjZGgvz5ry9ANmTMSqieXKzsw",
+      "scope": "The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6.",
+      "source_statement": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them."
+    },
+    "dependencies": "Section 1, equation (17), Table 5, the surrounding text and Program 7.5 specify the target. The frozen Lean imports provide strict monotonicity and integer arithmetic. Lean 4.35.0 independently elaborates the frozen file under Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "The coefficients and the signed bounds are integers. The positive integer shift is represented by a natural number with 1 ≤ k. Both sequences take positive integer values and are indexed by all natural numbers, including zero.",
+    "nonvacuity": "The authors apply Theorem 1 on p. 16 when c ≥ 2 − u − v, which includes every adopted parameter triple at c = 0. Directly, initialize b₀ through bₖ to 1 through k+1. Each new aₙ exceeds bₙ₊ₖ, and each next b term is the least positive integer not yet assigned to either sequence. The strict growth and least choice exhaust the positive integers.",
+    "preparer": "site-publication-b80bcf52f703f298983ceef64d4edb87947b1e7c",
+    "reviewer": "site-review-emwbNqfX9JXXonfteSzjZGgvz5ry9ANmTMSqieXKzsw",
+    "source_sha256": "b1a4e7d1c792c2c7d7abb29de87cc380bf59dd9f01257b2d36a1eac27afcbb9d",
+    "target_digest": "14c38fbdc947feb9a8f830210fefd1dc53f2156543d842f5e1fb62a2dbfa7afb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§6, printed p. 16, paragraph after Table 5 (“if u > 1 or v > 1, then both min and max are unbounded”), and p. 17, paragraph after Conjecture 20. The equation and ordered parameter range are on p. 15, equation (17).",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses posed the two directions together and reported finite experiments in Table 5 and on printed p. 16. Their Theorem 1 supplies existence and uniqueness at offset zero in the adopted range. The later fixed TrureTuring theorem cited below refutes the separate uniqueness criterion, Conjecture 20.",
+    "revision": "b80bcf52f703f298983ceef64d4edb87947b1e7c",
+    "sha256": "b1a4e7d1c792c2c7d7abb29de87cc380bf59dd9f01257b2d36a1eac27afcbb9d"
+  },
+  "source_digest": "b1a4e7d1c792c2c7d7abb29de87cc380bf59dd9f01257b2d36a1eac27afcbb9d",
+  "sources": {
+    "README.md": {
+      "sha256": "b1a4e7d1c792c2c7d7abb29de87cc380bf59dd9f01257b2d36a1eac27afcbb9d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Monotone.Basic\nimport Mathlib.Data.Int.Basic\n\n/-- A solution of equation (17) at offset zero, with zero-based indices. -/\nstructure KimberlingMosesDeviationSolution (u v : ℤ) (k : ℕ) (a b : ℕ → ℕ) : Prop where\n  aIncreasing : StrictMono a\n  bIncreasing : StrictMono b\n  aPositive : ∀ n, 0 < a n\n  bPositive : ∀ n, 0 < b n\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)\n  firstB : b 0 = 1\n  equation : ∀ n, (a n : ℤ) = u * (b n : ℤ) + v * (b (n + k) : ℤ)\n\n/-- The signed deviation from the linear term in Section 6. -/\ndef kimberlingMosesDeviation (u v : ℤ) (a : ℕ → ℕ) (n : ℕ) : ℤ :=\n  (a n : ℤ) - (u + v + 1) * (n : ℤ)\n\n/-- Unboundedness below, as expressed by the running minimum in Table 5. -/\ndef kimberlingMosesDeviationUnboundedBelow (u v : ℤ) (a : ℕ → ℕ) : Prop :=\n  ∀ M : ℤ, ∃ n : ℕ, kimberlingMosesDeviation u v a n < M\n\n/-- Unboundedness above, as expressed by the running maximum in Table 5. -/\ndef kimberlingMosesDeviationUnboundedAbove (u v : ℤ) (a : ℕ → ℕ) : Prop :=\n  ∀ M : ℤ, ∃ n : ℕ, M < kimberlingMosesDeviation u v a n\n\n/-- The two directions of the unnumbered Section 6 assertion at offset zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (u v : ℤ) (k : ℕ) (a b : ℕ → ℕ),\n    1 ≤ u → u ≤ v → 1 ≤ k → (1 < u ∨ 1 < v) →\n    KimberlingMosesDeviationSolution u v k a b →\n    kimberlingMosesDeviationUnboundedBelow u v a ∧\n      kimberlingMosesDeviationUnboundedAbove u v a\n",
+    "state": "preparing",
+    "target_digest": "14c38fbdc947feb9a8f830210fefd1dc53f2156543d842f5e1fb62a2dbfa7afb"
+  },
+  "target_id": "proposition"
+}

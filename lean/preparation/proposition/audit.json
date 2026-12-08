@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes k=1, u=1<v and 1<u=v. The pair (1,1) is excluded. The running extrema in Table 5 include n=0. Removing that single index preserves both unboundedness properties. The lower and upper witnesses can occur at different indices.",
+      "clause": "ordered-parameter-range",
+      "conclusion": "The offset-zero domain includes (u,v,k)=(1,2,1).",
+      "definitions": "Section 1 defines the complementary increasing sequences on the positive integers. Equation (17) and the Table 5 caption fix the zero-based recurrence and b₀ = 1 at c = 0. The deviation is aₙ − (u+v+1)n, computed in ℤ.",
+      "dependencies": "Section 1, equation (17), Table 5, the surrounding text and Program 7.5 specify the target. The frozen Lean imports provide strict monotonicity and integer arithmetic. Lean 4.35.0 independently elaborates the frozen file under Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The explicit domain is 1 ≤ u ≤ v and k ≥ 1 on p. 15. The p. 16 qualification requires u > 1 or v > 1. Table 5 and Program 7.5 fix the offset to zero.",
+      "nonvacuity": "The authors apply Theorem 1 on p. 16 when c ≥ 2 − u − v, which includes every adopted parameter triple at c = 0. Directly, initialize b₀ through bₖ to 1 through k+1. Each new aₙ exceeds bₙ₊ₖ, and each next b term is the least positive integer not yet assigned to either sequence. The strict growth and least choice exhaust the positive integers.",
+      "quantifiers": "For every integer coefficient pair and every positive integer shift, impose the printed order and the non-unit condition.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them. The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes k=1, u=1<v and 1<u=v. The pair (1,1) is excluded. The running extrema in Table 5 include n=0. Removing that single index preserves both unboundedness properties. The lower and upper witnesses can occur at different indices.",
+      "clause": "complementary-sequences",
+      "conclusion": "The least-unused construction in the review scope gives a strictly increasing complementary pair.",
+      "definitions": "Section 1 defines the complementary increasing sequences on the positive integers. Equation (17) and the Table 5 caption fix the zero-based recurrence and b₀ = 1 at c = 0. The deviation is aₙ − (u+v+1)n, computed in ℤ.",
+      "dependencies": "Section 1, equation (17), Table 5, the surrounding text and Program 7.5 specify the target. The frozen Lean imports provide strict monotonicity and integer arithmetic. Lean 4.35.0 independently elaborates the frozen file under Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The explicit domain is 1 ≤ u ≤ v and k ≥ 1 on p. 15. The p. 16 qualification requires u > 1 or v > 1. Table 5 and Program 7.5 fix the offset to zero.",
+      "nonvacuity": "The authors apply Theorem 1 on p. 16 when c ≥ 2 − u − v, which includes every adopted parameter triple at c = 0. Directly, initialize b₀ through bₖ to 1 through k+1. Each new aₙ exceeds bₙ₊ₖ, and each next b term is the least positive integer not yet assigned to either sequence. The strict growth and least choice exhaust the positive integers.",
+      "quantifiers": "For each pair of functions ℕ → ℕ, the structure preserves positivity, strict growth, disjointness and coverage. Coverage ranges over every positive integer.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them. The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes k=1, u=1<v and 1<u=v. The pair (1,1) is excluded. The running extrema in Table 5 include n=0. Removing that single index preserves both unboundedness properties. The lower and upper witnesses can occur at different indices.",
+      "clause": "zero-offset-equation",
+      "conclusion": "The initial k+1 entries of b are 1 through k+1. The formula gives a₀ = u + v(k+1) > bₖ.",
+      "definitions": "Section 1 defines the complementary increasing sequences on the positive integers. Equation (17) and the Table 5 caption fix the zero-based recurrence and b₀ = 1 at c = 0. The deviation is aₙ − (u+v+1)n, computed in ℤ.",
+      "dependencies": "Section 1, equation (17), Table 5, the surrounding text and Program 7.5 specify the target. The frozen Lean imports provide strict monotonicity and integer arithmetic. Lean 4.35.0 independently elaborates the frozen file under Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The explicit domain is 1 ≤ u ≤ v and k ≥ 1 on p. 15. The p. 16 qualification requires u > 1 or v > 1. Table 5 and Program 7.5 fix the offset to zero.",
+      "nonvacuity": "The authors apply Theorem 1 on p. 16 when c ≥ 2 − u − v, which includes every adopted parameter triple at c = 0. Directly, initialize b₀ through bₖ to 1 through k+1. Each new aₙ exceeds bₙ₊ₖ, and each next b term is the least positive integer not yet assigned to either sequence. The strict growth and least choice exhaust the positive integers.",
+      "quantifiers": "The recurrence holds for every natural n and fixes b at index zero. It keeps u on bₙ and v on bₙ₊ₖ.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them. The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes k=1, u=1<v and 1<u=v. The pair (1,1) is excluded. The running extrema in Table 5 include n=0. Removing that single index preserves both unboundedness properties. The lower and upper witnesses can occur at different indices.",
+      "clause": "signed-deviation",
+      "conclusion": "Signed subtraction allows the negative values in Table 5. At n=0 the value is a₀.",
+      "definitions": "Section 1 defines the complementary increasing sequences on the positive integers. Equation (17) and the Table 5 caption fix the zero-based recurrence and b₀ = 1 at c = 0. The deviation is aₙ − (u+v+1)n, computed in ℤ.",
+      "dependencies": "Section 1, equation (17), Table 5, the surrounding text and Program 7.5 specify the target. The frozen Lean imports provide strict monotonicity and integer arithmetic. Lean 4.35.0 independently elaborates the frozen file under Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The explicit domain is 1 ≤ u ≤ v and k ≥ 1 on p. 15. The p. 16 qualification requires u > 1 or v > 1. Table 5 and Program 7.5 fix the offset to zero.",
+      "nonvacuity": "The authors apply Theorem 1 on p. 16 when c ≥ 2 − u − v, which includes every adopted parameter triple at c = 0. Directly, initialize b₀ through bₖ to 1 through k+1. Each new aₙ exceeds bₙ₊ₖ, and each next b term is the least positive integer not yet assigned to either sequence. The strict growth and least choice exhaust the positive integers.",
+      "quantifiers": "The definition gives the integer deviation at every natural n, over every allowed coefficient pair.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them. The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes k=1, u=1<v and 1<u=v. The pair (1,1) is excluded. The running extrema in Table 5 include n=0. Removing that single index preserves both unboundedness properties. The lower and upper witnesses can occur at different indices.",
+      "clause": "unbounded-below",
+      "conclusion": "This is the unbounded running minimum from p. 16 Table 5 column 4 and the corresponding p. 17 clause.",
+      "definitions": "Section 1 defines the complementary increasing sequences on the positive integers. Equation (17) and the Table 5 caption fix the zero-based recurrence and b₀ = 1 at c = 0. The deviation is aₙ − (u+v+1)n, computed in ℤ.",
+      "dependencies": "Section 1, equation (17), Table 5, the surrounding text and Program 7.5 specify the target. The frozen Lean imports provide strict monotonicity and integer arithmetic. Lean 4.35.0 independently elaborates the frozen file under Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The explicit domain is 1 ≤ u ≤ v and k ≥ 1 on p. 15. The p. 16 qualification requires u > 1 or v > 1. Table 5 and Program 7.5 fix the offset to zero.",
+      "nonvacuity": "The authors apply Theorem 1 on p. 16 when c ≥ 2 − u − v, which includes every adopted parameter triple at c = 0. Directly, initialize b₀ through bₖ to 1 through k+1. Each new aₙ exceeds bₙ₊ₖ, and each next b term is the least positive integer not yet assigned to either sequence. The strict growth and least choice exhaust the positive integers.",
+      "quantifiers": "After the choice of parameters and solution, quantify over all integer lower thresholds and choose an index for each.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them. The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes k=1, u=1<v and 1<u=v. The pair (1,1) is excluded. The running extrema in Table 5 include n=0. Removing that single index preserves both unboundedness properties. The lower and upper witnesses can occur at different indices.",
+      "clause": "unbounded-above",
+      "conclusion": "This is the unbounded running maximum from p. 16 Table 5 column 5 and the corresponding p. 17 clause.",
+      "definitions": "Section 1 defines the complementary increasing sequences on the positive integers. Equation (17) and the Table 5 caption fix the zero-based recurrence and b₀ = 1 at c = 0. The deviation is aₙ − (u+v+1)n, computed in ℤ.",
+      "dependencies": "Section 1, equation (17), Table 5, the surrounding text and Program 7.5 specify the target. The frozen Lean imports provide strict monotonicity and integer arithmetic. Lean 4.35.0 independently elaborates the frozen file under Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The explicit domain is 1 ≤ u ≤ v and k ≥ 1 on p. 15. The p. 16 qualification requires u > 1 or v > 1. Table 5 and Program 7.5 fix the offset to zero.",
+      "nonvacuity": "The authors apply Theorem 1 on p. 16 when c ≥ 2 − u − v, which includes every adopted parameter triple at c = 0. Directly, initialize b₀ through bₖ to 1 through k+1. Each new aₙ exceeds bₙ₊ₖ, and each next b term is the least positive integer not yet assigned to either sequence. The strict growth and least choice exhaust the positive integers.",
+      "quantifiers": "After the choice of parameters and solution, quantify over all integer upper thresholds and choose an index for each.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them. The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes k=1, u=1<v and 1<u=v. The pair (1,1) is excluded. The running extrema in Table 5 include n=0. Removing that single index preserves both unboundedness properties. The lower and upper witnesses can occur at different indices.",
+      "clause": "grouped-conclusion",
+      "conclusion": "The fixed-solution equivalence compiles and leaves the truth of the two directions to be decided.",
+      "definitions": "Section 1 defines the complementary increasing sequences on the positive integers. Equation (17) and the Table 5 caption fix the zero-based recurrence and b₀ = 1 at c = 0. The deviation is aₙ − (u+v+1)n, computed in ℤ.",
+      "dependencies": "Section 1, equation (17), Table 5, the surrounding text and Program 7.5 specify the target. The frozen Lean imports provide strict monotonicity and integer arithmetic. Lean 4.35.0 independently elaborates the frozen file under Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The explicit domain is 1 ≤ u ≤ v and k ≥ 1 on p. 15. The p. 16 qualification requires u > 1 or v > 1. Table 5 and Program 7.5 fix the offset to zero.",
+      "nonvacuity": "The authors apply Theorem 1 on p. 16 when c ≥ 2 − u − v, which includes every adopted parameter triple at c = 0. Directly, initialize b₀ through bₖ to 1 through k+1. Each new aₙ exceeds bₙ₊ₖ, and each next b term is the least positive integer not yet assigned to either sequence. The strict growth and least choice exhaust the positive integers.",
+      "quantifiers": "One conjunction lies inside the universal quantification over parameter triples and solutions. Each conjunct has its own integer bound and index.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them. The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe9766b84592069d9ac737c9e85d96f7d2f4b39740e2ae635a852cd5d6d6935f",
+  "repository": "lean4human/L4H-20261208-205941-E8F7-kimberling-moses-section-6-unbounded-deviations",
+  "reviewer_operation": "site-review-emwbNqfX9JXXonfteSzjZGgvz5ry9ANmTMSqieXKzsw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them. The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6. Both directional clauses and all conditions on the sequences are present. The independently replayed 19 rows are finite evidence. The fixed Lean declarations on Conjectures 14–16 and 20 establish their own offset comparisons or refutation of the proposed uniqueness threshold. The fixed-solution Lean equivalence establishes the implication between the two directions in either order. The reviewed evidence leaves the universal conjecture open.",
+  "source_digest": "b1a4e7d1c792c2c7d7abb29de87cc380bf59dd9f01257b2d36a1eac27afcbb9d",
+  "target_id": "proposition"
+}
