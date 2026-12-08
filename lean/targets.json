@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-205941-E8F7-kimberling-moses-section-6-unbounded-deviations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $u,v,k$ be integers satisfying $1\\le u\\le v$ and $k\\ge1$, with at least one of $u>1$ and $v>1$. Let $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ be strictly increasing sequences whose ranges partition the positive integers. Suppose $b_0=1$ and\n$$\na_n=u b_n+v b_{n+k}\\qquad(n\\ge0).\n$$\nSet $d_n=a_n-(u+v+1)n$. Kimberling and Moses conjecture that both of the following hold for every such choice of parameters and solution.\n\n1. For every $L\\in\\mathbb{Z}$, there is an $n\\in\\mathbb{N}_0$ with $d_n<L$.\n2. For every $U\\in\\mathbb{Z}$, there is an $n\\in\\mathbb{N}_0$ with $U<d_n$.",
+          "title": "Kimberling–Moses conjecture on unbounded deviations in a complementary equation with advanced subscripts",
+          "value": "The conjecture asks whether the complementary equation forces arbitrarily large positive and negative errors about the line of slope $u+v+1$ at every admissible non-unit coefficient pair and shift."
+        },
+        "zh": {
+          "statement": "设 $u,v,k$ 为整数，满足 $1\\le u\\le v$、$k\\ge1$，且 $u>1$ 与 $v>1$ 至少有一个成立。设 $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ 是严格递增的数列，两者的值域恰好把正整数分成两个互不相交的集合。假设 $b_0=1$ 且\n$$\na_n=u b_n+v b_{n+k}\\qquad(n\\ge0).\n$$\n令 $d_n=a_n-(u+v+1)n$。Kimberling 与 Moses 推测，对上述范围内的每组参数及相应的解，下列两项均成立。\n\n1. 对每个 $L\\in\\mathbb{Z}$，存在 $n\\in\\mathbb{N}_0$ 使 $d_n<L$。\n2. 对每个 $U\\in\\mathbb{Z}$，存在 $n\\in\\mathbb{N}_0$ 使 $U<d_n$。",
+          "title": "Kimberling–Moses 关于超前下标互补方程偏差无界的猜想",
+          "value": "猜想问的是，在每组符合条件的非单位系数和下标偏移下，互补方程的解相对于斜率为 $u+v+1$ 的直线是否会出现任意大的正偏差和任意深的负偏差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§6, printed p. 16, paragraph after Table 5 (“if u > 1 or v > 1, then both min and max are unbounded”), and p. 17, paragraph after Conjecture 20. The equation and ordered parameter range are on p. 15, equation (17).",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses posed the two directions together and reported finite experiments in Table 5 and on printed p. 16. Their Theorem 1 supplies existence and uniqueness at offset zero in the adopted range. The later fixed TrureTuring theorem cited below refutes the separate uniqueness criterion, Conjecture 20.",
+        "revision": "b80bcf52f703f298983ceef64d4edb87947b1e7c",
+        "sha256": "b1a4e7d1c792c2c7d7abb29de87cc380bf59dd9f01257b2d36a1eac27afcbb9d"
+      },
+      "state": "preparing",
+      "target_digest": "14c38fbdc947feb9a8f830210fefd1dc53f2156543d842f5e1fb62a2dbfa7afb"
+    }
+  }
 }
