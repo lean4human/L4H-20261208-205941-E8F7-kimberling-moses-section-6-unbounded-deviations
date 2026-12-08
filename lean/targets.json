@@ -24,6 +24,30 @@
           "value": "猜想问的是，在每组符合条件的非单位系数和下标偏移下，互补方程的解相对于斜率为 $u+v+1$ 的直线是否会出现任意大的正偏差和任意深的负偏差。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes k=1, u=1<v and 1<u=v. The pair (1,1) is excluded. The running extrema in Table 5 include n=0. Removing that single index preserves both unboundedness properties. The lower and upper witnesses can occur at different indices.",
+        "correspondence": {
+          "conclusion": "For each admissible parameter triple and each solution, every integer lower threshold strictly exceeds some signed deviation and every integer upper threshold is strictly exceeded by some signed deviation.",
+          "correspondence": "The frozen English manuscript, registered Chinese translation and Lean target agree on the domains, both sequences, recurrence, sign of the deviation and both strict inequalities.",
+          "definitions": "Section 1 defines the complementary increasing sequences on the positive integers. Equation (17) and the Table 5 caption fix the zero-based recurrence and b₀ = 1 at c = 0. The deviation is aₙ − (u+v+1)n, computed in ℤ.",
+          "hypotheses": "The explicit domain is 1 ≤ u ≤ v and k ≥ 1 on p. 15. The p. 16 qualification requires u > 1 or v > 1. Table 5 and Program 7.5 fix the offset to zero.",
+          "reviewer": "site-review-emwbNqfX9JXXonfteSzjZGgvz5ry9ANmTMSqieXKzsw",
+          "scope": "The frozen manuscript adopts the ordered domain of (17). Five Table 5 entries also have u > v, which supports a possible wider reading. The offset-zero assertion is distinct from the unit-coefficient maximum, the unique-solvability threshold and the nonzero offset of Table 6.",
+          "source_statement": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3. The text after Table 5 on p. 16 states both directions, and the first paragraph after Conjecture 20 on p. 17 restates them."
+        },
+        "dependencies": "Section 1, equation (17), Table 5, the surrounding text and Program 7.5 specify the target. The frozen Lean imports provide strict monotonicity and integer arithmetic. Lean 4.35.0 independently elaborates the frozen file under Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "The coefficients and the signed bounds are integers. The positive integer shift is represented by a natural number with 1 ≤ k. Both sequences take positive integer values and are indexed by all natural numbers, including zero.",
+        "evidence": {
+          "audit_sha256": "1245469193beb5ff2cb668efa3bde72b31ba7d487dee36d95c198ea23df73d74",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe9766b84592069d9ac737c9e85d96f7d2f4b39740e2ae635a852cd5d6d6935f"
+        },
+        "nonvacuity": "The authors apply Theorem 1 on p. 16 when c ≥ 2 − u − v, which includes every adopted parameter triple at c = 0. Directly, initialize b₀ through bₖ to 1 through k+1. Each new aₙ exceeds bₙ₊ₖ, and each next b term is the least positive integer not yet assigned to either sequence. The strict growth and least choice exhaust the positive integers.",
+        "preparer": "site-publication-b80bcf52f703f298983ceef64d4edb87947b1e7c",
+        "reviewer": "site-review-emwbNqfX9JXXonfteSzjZGgvz5ry9ANmTMSqieXKzsw",
+        "source_sha256": "b1a4e7d1c792c2c7d7abb29de87cc380bf59dd9f01257b2d36a1eac27afcbb9d",
+        "target_digest": "14c38fbdc947feb9a8f830210fefd1dc53f2156543d842f5e1fb62a2dbfa7afb"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "b80bcf52f703f298983ceef64d4edb87947b1e7c",
         "sha256": "b1a4e7d1c792c2c7d7abb29de87cc380bf59dd9f01257b2d36a1eac27afcbb9d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14c38fbdc947feb9a8f830210fefd1dc53f2156543d842f5e1fb62a2dbfa7afb"
     }
   }
